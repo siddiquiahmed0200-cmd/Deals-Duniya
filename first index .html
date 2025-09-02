@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Deals Duniya — Pakistan's Smart Deals</title>
+  <meta name="description" content="Deals Duniya: trending products in Pakistan with Cash on Delivery. Add to cart and checkout in minutes."/>
+  <meta name="theme-color" content="#0b1020"/>
+  <style>
+    :root{
+      --bg:#0a2917;
+      --bg-soft:#0f172a;
+      --surface:#101826;
+      --text:#e6e8ee;
+      --muted:#a8b0c2;
+      --brand:#16a34a;   /* green */
+      --brand-2:#2563eb; /* blue */
+      --danger:#ef4444;
+      --ring:0 0 0 4px rgba(37,99,235,.25);
+      --radius:16px; --radius-lg:22px;
+      --shadow:0 12px 44px rgba(2,6,23,.25);
+      --shadow-soft:0 8px 26px rgba(2,6,23,.18);
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto; background:
+      radial-gradient(800px 420px at 12% -4%, rgba(147, 98, 175, 0.651), transparent),
+      radial-gradient(700px 380px at 90% 4%, rgba(42, 189, 96, 0.18), transparent), var(--bg); color:var(--text)}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin-inline:auto;padding:0 20px}
+    .btn{cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#111a2a;color:#fff;box-shadow:var(--shadow-soft)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(182, 137, 137, 0.418)}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.35);color:#cfe1ff;font-size:12px}
+    .price{font-variant-numeric:tabular-nums}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(10px);background:linear-gradient(180deg, rgba(11,16,32,.95), rgba(11,16,32,.6) 70%, transparent);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}
+    .brand svg{width:38px;height:38px}
+    .menu{display:flex;gap:10px}
+    .link{padding:10px 12px;border-radius:10px;color:#dee0e4}
+    .link:hover{background:rgba(255,255,255,.06);color:#fff}
+
+    /* Hero */
+    .hero{padding:70px 0}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(22,163,74,.16);border:1px solid rgba(22,163,74,.35);color:#bff3cd}
+    h1{font-size:clamp(32px,4.6vw,56px);margin:.6rem 0}
+    .sub{color:var(--muted)}
+    .hero-img{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+
+    /* Catalog */
+    section{padding:60px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:var(--surface);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-soft)}
+    .product .media{aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#0d1424}
+    .product h3{margin:.5rem 0 .2rem;font-size:18px}
+    .product .sub{font-size:14px}
+    .qty{display:flex;gap:6px;align-items:center}
+    .qty button{width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0f1626;color:#fff}
+
+    /* Cart Drawer */
+    .drawer{position:fixed;inset:0 0 0 auto; width:min(420px, 100%); background:var(--surface); border-left:1px solid rgba(255,255,255,.08); transform:translateX(105%); transition:.28s ease; z-index:60; display:flex; flex-direction:column}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{padding:14px;border-bottom:1px solid rgba(109, 76, 76, 0.08);display:flex;justify-content:space-between;align-items:center}
+    .drawer-body{padding:14px;flex:1;overflow:auto}
+    .drawer-foot{padding:14px;border-top:1px solid rgba(77, 190, 172, 0.08);display:grid;gap:8px}
+
+    /* Checkout */
+    .checkout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .field{display:block;margin-top:10px}
+    .field input,.field textarea,.field select{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0b1226;color:var(--text)}
+
+    /* Footer */
+    footer{border-top:1px solid #921c1c14;padding:44px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 1000px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .checkout{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Deals Duniya home">
+        <!-- Inline SVG Logo -->
+        <svg viewBox="0 0 64 64" role="img" aria-label="Deals Duniya logo">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#16a34a"/>
+              <stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#g)"/>
+          <path d="M18 22h5l3 14h16l3-10H28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="29" cy="44" r="3" fill="#fff"/>
+          <circle cx="42" cy="44" r="3" fill="#fff"/>
+          <text x="12" y="18" font-size="10" font-weight="900" fill="#fff">DD</text>
+        </svg>
+        <span>Deals Duniya</span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a class="link" href="#catalog">Products</a>
+        <a class="link" href="#checkout">Checkout</a>
+        <a class="link" href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="cartBtn" class="btn">Cart <span id="cartCount" class="badge" style="margin-left:6px">0</span></button>
+        <a href="#catalog" class="btn primary">Shop Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">🇵🇰 Cash on Delivery • Karachi | Lahore | Islamabad</span>
+        <h1>Pakistan's smart deals, delivered fast.</h1>
+        <p class="sub">High‑value gadgets, fashion and home picks. Add to cart, choose COD or bank transfer, and place your order in seconds.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn primary" href="#catalog">Browse Hot Deals</a>
+          <a class="btn ghost" href="#checkout">Go to Checkout</a>
+        </div>
+      </div>
+      <div class="hero-img" aria-hidden="true">
+        <img alt="Collage of trending products" src="https://images.unsplash.com/photo-1511385348-a52b4a160dc2?q=80&w=1400&auto=format&fit=crop"/>
+      </div>
+    </div>
+  </main>
+
+  <!-- Catalog -->
+  <section id="catalog" class="container">
+    <div class="section-head">
+      <div>
+        <div class="badge">Catalog</div>
+        <h2 style="margin:.5rem 0 0">Featured Products</h2>
+      </div>
+      <div class="filters">
+        <select id="categoryFilter" class="btn ghost" aria-label="Filter by category"><option value="all">All</option></select>
+        <input id="searchInput" class="btn ghost" placeholder="Search…" aria-label="Search products"/>
+        <button class="btn" id="clearFilters">Clear</button>
+      </div>
+    </div>
+    <div id="productGrid" class="grid"></div>
+  </section>
+
+  <!-- Checkout -->
+  <section id="checkout" class="container">
+    <div class="section-head">
+      <div>
+        <div class="badge">Secure Checkout</div>
+        <h2 style="margin:.5rem 0 0">Complete your order</h2>
+      </div>
+      <div class="sub">All prices in PKR. COD available nationwide.</div>
+    </div>
+    <div class="checkout">
+      <!-- Customer Form -->
+      <form id="checkoutForm" class="card">
+        <label class="field">Full Name
+          <input name="name" required placeholder="Your name"/>
+        </label>
+        <label class="field">Email
+          <input type="email" name="email" required placeholder="you@example.com"/>
+        </label>
+        <label class="field">Phone (WhatsApp preferred)
+          <input name="phone" required placeholder="03xx‑xxxxxxx"/>
+        </label>
+        <label class="field">City
+          <select name="city" required>
+            <option value="Karachi">Karachi</option>
+            <option value="Lahore">Lahore</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label class="field">Address
+          <textarea rows="3" name="address" required placeholder="Street, area, house#"></textarea>
+        </label>
+        <label class="field">Payment Method
+          <select name="payment" required>
+            <option>Cash on Delivery</option>
+            <option>Bank Transfer</option>
+            <option>EasyPaisa / JazzCash</option>
+          </select>
+        </label>
+        <button class="btn primary" type="submit">Place Order</button>
+        <div id="orderMsg" class="sub" style="margin-top:8px"></div>
+      </form>
+
+      <!-- Order Summary -->
+      <aside class="card">
+        <h3 style="margin:0 0 8px">Order Summary</h3>
+        <div id="summaryList" style="display:grid;gap:8px"></div>
+        <hr style="border-color:rgba(255,255,255,.08)"/>
+        <div style="display:grid;gap:6px">
+          <div style="display:flex;justify-content:space-between"><span>Subtotal</span> <strong id="subTotal">PKR 0</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Shipping</span> <strong id="ship">PKR 250</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Total</span> <strong id="grandTotal">PKR 250</strong></div>
+        </div>
+        <button id="whatsappBtn" class="btn" style="margin-top:10px">Send Order via WhatsApp</button>
+        <small class="sub" style="display:block;margin-top:6px">We’ll confirm on WhatsApp before dispatch.</small>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <section id="contact" class="container">
+    <div class="section-head">
+      <div>
+        <div class="badge">Contact</div>
+        <h2 style="margin:.5rem 0 0">We’re here to help</h2>
+      </div>
+    </div>
+    <div class="card">
+      <p class="sub">Email: <a href="mailto:support@dealsduniya.pk">support@dealsduniya.pk</a> • WhatsApp: <span id="waNumberText">+92XXXXXXXXXX</span></p>
+      <p class="sub">Response within 24 hours.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="14" fill="url(#g2)"/><path d="M18 22h5l3 14h16l3-10H28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="44" r="3" fill="#fff"/><circle cx="42" cy="44" r="3" fill="#fff"/></svg>
+        <strong>Deals Duniya</strong>
+      </div>
+      <small class="sub">© <span id="year"></span> Deals Duniya. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Your Cart</strong>
+      <button class="btn" id="closeCart">Close</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between"><span>Items</span><strong id="cartItemsCount">0</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Total</span><strong id="cartTotal">PKR 0</strong></div>
+      <a href="#checkout" class="btn primary" id="toCheckout">Checkout</a>
+      <button class="btn ghost" id="clearCart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <script>
+    /***********************
+     * BASIC STORE RUNTIME *
+     ***********************/
+    const PKR = new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', maximumFractionDigits: 0 });
+
+    // ---- Settings you should customize ----
+    let WHATSAPP_NUMBER = '+92XXXXXXXXXX'; // <- set your business number
+    const SHIPPING_FEE = 250;               // flat rate shipping
+
+    // Product catalog (edit or replace with your data)
+    const PRODUCTS = [
+      {id:'p1', title:'Wireless Earbuds Pro', price: 3899, image:'https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1200&auto=format&fit=crop', category:'Gadgets', desc:'Bluetooth 5.3, noise cancel, 24h battery', badge:'Hot'},
+      {id:'p2', title:'Smartwatch S9', price: 5299, image:'https://images.unsplash.com/photo-1518441251543-0b94c56977c4?q=80&w=1200&auto=format&fit=crop', category:'Gadgets', desc:'Heart rate, SP02, notifications', badge:'New'},
+      {id:'p3', title:'Backpack Pro 28L', price: 2999, image:'https://images.unsplash.com/photo-1520975922113-7627dfc55f59?q=80&w=1200&auto=format&fit=crop', category:'Bags', desc:'Water‑resistant, laptop sleeve', badge:'Deal'},
+      {id:'p4', title:'RGB Desk Lamp', price: 1999, image:'https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1200&auto=format&fit=crop', category:'Home', desc:'16M colors, touch dimmer', badge:'Bestseller'},
+      {id:'p5', title:'Sports Bottle 1L', price: 899,  image:'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop', category:'Home', desc:'BPA‑free, leak‑proof', badge:'Deal'},
+      {id:'p6', title:'Classic Hoodie', price: 2599, image:'https://images.unsplash.com/photo-1520974735194-6c30f3ade6c4?q=80&w=1200&auto=format&fit=crop', category:'Fashion', desc:'Unisex, premium fleece', badge:'New'},
+      {id:'p7', title:'Phone Tripod', price: 1499, image:'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?q=80&w=1200&auto=format&fit=crop', category:'Gadgets', desc:'Extendable, remote shutter', badge:'Hot'},
+      {id:'p8', title:'Leather Wallet', price: 1799, image:'https://images.unsplash.com/photo-1511385348-a52b4a160dc2?q=80&w=1200&auto=format&fit=crop', category:'Fashion', desc:'RFID blocking, 8 slots', badge:'Deal'}
+    ];
+
+    // ---- State ----
+    const state = {
+      products: PRODUCTS,
+      cart: JSON.parse(localStorage.getItem('dd_cart')||'{}'), // {id: qty}
+      get items(){ return Object.entries(this.cart).map(([id,qty])=> ({...this.products.find(p=>p.id===id), qty})) },
+    };
+
+    // ---- Elements ----
+    const productGrid = document.getElementById('productGrid');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const searchInput = document.getElementById('searchInput');
+    const clearFilters = document.getElementById('clearFilters');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const closeCart = document.getElementById('closeCart');
+    const cartList = document.getElementById('cartList');
+    const cartItemsCount = document.getElementById('cartItemsCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const toCheckout = document.getElementById('toCheckout');
+    const cartCountBadge = document.getElementById('cartCount');
+
+    const summaryList = document.getElementById('summaryList');
+    const subTotalEl = document.getElementById('subTotal');
+    const shipEl = document.getElementById('ship');
+    const grandTotalEl = document.getElementById('grandTotal');
+
+    const checkoutForm = document.getElementById('checkoutForm');
+    const orderMsg = document.getElementById('orderMsg');
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const waText = document.getElementById('waNumberText');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Init Filters ----
+    function initFilters(){
+      const cats = [...new Set(state.products.map(p=>p.category))];
+      cats.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; categoryFilter.appendChild(o); });
+    }
+
+    // ---- Render Products ----
+    function productCard(p){
+      const el = document.createElement('article');
+      el.className = 'card product';
+      el.innerHTML = `
+        <div class="media"><img alt="${p.title}" src="${p.image}"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <h3>${p.title}</h3>
+          <span class="badge">${p.badge||''}</span>
+        </div>
+        <div class="sub">${p.desc||''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <strong class="price">${PKR.format(p.price)}</strong>
+          <div class="qty">
+            <button aria-label="Decrease" data-dec="${p.id}">−</button>
+            <span id="qty_${p.id}">${state.cart[p.id]||0}</span>
+            <button aria-label="Increase" data-inc="${p.id}">+</button>
+          </div>
+        </div>
+        <button class="btn primary" style="width:100%;margin-top:10px" data-add="${p.id}">Add to Cart</button>
+      `;
+      return el;
+    }
+
+    function renderProducts(){
+      productGrid.innerHTML='';
+      const q = (searchInput.value||'').toLowerCase();
+      const cat = categoryFilter.value;
+      state.products
+        .filter(p => (cat==='all'||p.category===cat) && (!q || (p.title+p.desc).toLowerCase().includes(q)))
+        .forEach(p=>productGrid.appendChild(productCard(p)));
+    }
+
+    // ---- Cart helpers ----
+    function saveCart(){ localStorage.setItem('dd_cart', JSON.stringify(state.cart)); }
+    function add(id, n=1){ state.cart[id]=(state.cart[id]||0)+n; if(state.cart[id]<=0) delete state.cart[id]; saveCart(); update(); }
+    function remove(id){ delete state.cart[id]; saveCart(); update(); }
+
+    function renderCart(){
+      cartList.innerHTML='';
+      state.items.forEach(item=>{
+        const row = document.createElement('div');
+        row.className='card';
+        row.innerHTML = `
+          <div style="display:grid;grid-template-columns:64px 1fr auto; gap:10px; align-items:center">
+            <img src="${item.image}" alt="${item.title}" style="width:64px;height:64px;object-fit:cover;border-radius:10px"/>
+            <div>
+              <strong>${item.title}</strong>
+              <div class="sub">${PKR.format(item.price)}</div>
+              <div class="qty" style="margin-top:6px">
+                <button data-dec="${item.id}">−</button>
+                <span id="qty_${item.id}">${item.qty}</span>
+                <button data-inc="${item.id}">+</button>
+              </div>
+            </div>
+            <button class="btn" data-del="${item.id}">Remove</button>
+          </div>`;
+        cartList.appendChild(row);
+      });
+      const total = state.items.reduce((s,i)=> s + i.price*i.qty, 0);
+      cartItemsCount.textContent = state.items.reduce((s,i)=> s + i.qty, 0);
+      cartTotal.textContent = PKR.format(total);
+      cartCountBadge.textContent = cartItemsCount.textContent;
+    }
+
+    function renderSummary(){
+      summaryList.innerHTML='';
+      state.items.forEach(i=>{
+        const row = document.createElement('div');
+        row.style.display='flex'; row.style.justifyContent='space-between';
+        row.innerHTML = `<span>${i.title} × ${i.qty}</span><strong>${PKR.format(i.price*i.qty)}</strong>`;
+        summaryList.appendChild(row);
+      });
+      const subtotal = state.items.reduce((s,i)=> s + i.price*i.qty, 0);
+      subTotalEl.textContent = PKR.format(subtotal);
+      shipEl.textContent = PKR.format(state.items.length?SHIPPING_FEE:0);
+      grandTotalEl.textContent = PKR.format(subtotal + (state.items.length?SHIPPING_FEE:0));
+    }
+
+    function update(){ renderProducts(); renderCart(); renderSummary(); bindDynamicButtons(); }
+
+    // ---- Events ----
+    function bindDynamicButtons(){
+      document.querySelectorAll('[data-add]').forEach(b=> b.onclick = () => add(b.dataset.add, 1));
+      document.querySelectorAll('[data-inc]').forEach(b=> b.onclick = () => add(b.dataset.inc, 1));
+      document.querySelectorAll('[data-dec]').forEach(b=> b.onclick = () => add(b.dataset.dec, -1));
+      document.querySelectorAll('[data-del]').forEach(b=> b.onclick = () => remove(b.dataset.del));
+    }
+
+    cartBtn.addEventListener('click', ()=>{ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); });
+    document.getElementById('closeCart').addEventListener('click', ()=>{ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); });
+
+    categoryFilter.addEventListener('change', renderProducts);
+    searchInput.addEventListener('input', renderProducts);
+    clearFilters.addEventListener('click', ()=>{ categoryFilter.value='all'; searchInput.value=''; renderProducts(); });
+
+    // ---- Checkout Submit ----
+    checkoutForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!state.items.length){ orderMsg.textContent = 'Your cart is empty.'; return; }
+      const data = Object.fromEntries(new FormData(checkoutForm).entries());
+      const orderId = 'DD' + Math.floor(100000 + Math.random()*900000);
+      orderMsg.textContent = `Thanks, ${data.name}! Order #${orderId} received. We will confirm on WhatsApp shortly.`;
+      // Optionally send to WhatsApp
+      sendWhatsAppOrder(data, orderId);
+      // Reset cart
+      state.cart = {}; saveCart(); update();
+      checkoutForm.reset();
+    });
+
+    // ---- WhatsApp share ----
+    function buildOrderText(extra){
+      const subtotal = state.items.reduce((s,i)=> s + i.price*i.qty, 0);
+      const shipping = state.items.length ? SHIPPING_FEE : 0;
+      const total = subtotal + shipping;
+      const lines = [
+        `*Deals Duniya — New Order*`,
+        `Order ID: ${extra?.orderId || 'DRAFT'}`,
+        '',
+        ...state.items.map(i=>`• ${i.title} × ${i.qty} = ${PKR.format(i.price*i.qty)}`),
+        '',
+        `Subtotal: ${PKR.format(subtotal)}`,
+        `Shipping: ${PKR.format(shipping)}`,
+        `Total: ${PKR.format(total)}`,
+      ];
+      if(extra){
+        lines.push(
+          '', '*Customer*',
+          `Name: ${extra.name}`,
+          `Phone: ${extra.phone}`,
+          `City: ${extra.city}`,
+          `Address: ${extra.address}`,
+          `Payment: ${extra.payment}`,
+          `Email: ${extra.email}`
+        );
+      }
+      return lines.join('\n');
+    }
+
+    function sendWhatsApp(text){
+      const num = WHATSAPP_NUMBER.replace(/[^+\d]/g,'');
+      const url = `https://wa.me/${num.replace(/^\+/, '')}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function sendWhatsAppOrder(formData, orderId){
+      const text = buildOrderText({ ...formData, orderId });
+      sendWhatsApp(text);
+    }
+
+    whatsappBtn.addEventListener('click', ()=>{
+      if(!state.items.length){ alert('Your cart is empty.'); return; }
+      const text = buildOrderText();
+      sendWhatsApp(text);
+    });
+
+    // ---- Boot ----
+    function boot(){
+      // Show WhatsApp number in UI
+      waText.textContent = WHATSAPP_NUMBER;
+      // Populate category filter
+      initFilters();
+      // Initial render
+      update();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
